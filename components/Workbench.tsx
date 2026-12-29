@@ -223,7 +223,7 @@ export function Workbench() {
   }, [pipelineResult]);
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#090a0c]">
+    <div className="flex min-h-screen flex-col bg-[#f8f8f6]">
       <Header aiConfigured={aiConfigured} />
 
       <PromptBar
@@ -244,7 +244,7 @@ export function Workbench() {
       />
 
       {/* Mobile tab switcher */}
-      <div className="grid grid-cols-3 border-b border-[#212329] bg-[#0c0d10] lg:hidden">
+      <div className="grid grid-cols-3 border-b border-[#e4e3de] bg-[#f2f1ed] lg:hidden">
         {(["input", "recipe", "output"] as const).map((tab) => (
           <button
             key={tab}
@@ -252,13 +252,13 @@ export function Workbench() {
             onClick={() => setMobileTab(tab)}
             className={`relative py-2.5 font-mono text-[11px] uppercase tracking-[0.06em] transition ${
               mobileTab === tab
-                ? "text-[#f4f5f7]"
-                : "text-[#6d727e] hover:text-[#c5c9d2]"
+                ? "text-[#181818]"
+                : "text-[#646464] hover:text-[#181818]"
             }`}
           >
             {t.tabs[tab]}
             {mobileTab === tab && (
-              <span className="absolute bottom-0 left-0 right-0 h-[1.5px] bg-[#f05a3c]" />
+              <span className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#b44730]" />
             )}
           </button>
         ))}
@@ -267,7 +267,7 @@ export function Workbench() {
       {/* Full-bleed hairline 3-column workbench */}
       <main className="mx-auto grid w-full max-w-[1680px] flex-1 grid-cols-1 lg:grid-cols-12">
         <div
-          className={`lg:col-span-4 lg:block lg:border-r lg:border-[#212329] ${
+          className={`lg:col-span-4 lg:block lg:border-r lg:border-[#e4e3de] ${
             mobileTab === "input" ? "block" : "hidden"
           }`}
         >
@@ -275,7 +275,7 @@ export function Workbench() {
         </div>
 
         <div
-          className={`lg:col-span-4 lg:block lg:border-r lg:border-[#212329] ${
+          className={`lg:col-span-4 lg:block lg:border-r lg:border-[#e4e3de] ${
             mobileTab === "recipe" ? "block" : "hidden"
           }`}
         >
@@ -303,8 +303,8 @@ export function Workbench() {
         </div>
       </main>
 
-      <footer className="border-t border-[#212329] bg-[#090a0c] px-5 py-3 sm:px-6">
-        <div className="mx-auto flex max-w-[1680px] flex-col items-center justify-between gap-1 font-mono text-[10.5px] text-[#5f6470] sm:flex-row">
+      <footer className="border-t border-[#e4e3de] bg-[#f8f8f6] px-5 py-3 sm:px-6">
+        <div className="mx-auto flex max-w-[1680px] flex-col items-center justify-between gap-1 font-mono text-[10.5px] text-[#8c8b85] sm:flex-row">
           <span>{t.footer.credit}</span>
           <span>{t.footer.openSource}</span>
         </div>

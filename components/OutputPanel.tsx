@@ -13,7 +13,7 @@ interface OutputPanelProps {
 const encoder = new TextEncoder();
 
 /**
- * Editorial JSON syntax highlighter — calm studio palette, zero neon.
+ * Editorial JSON syntax highlighter for warm alabaster paper.
  */
 function renderHighlightedJson(text: string): ReactNode[] {
   const tokenRe =
@@ -26,19 +26,19 @@ function renderHighlightedJson(text: string): ReactNode[] {
   while ((match = tokenRe.exec(text)) !== null) {
     if (match.index > lastIndex) {
       parts.push(
-        <span key={key++} className="text-[#7c818d]">
+        <span key={key++} className="text-[#646464]">
           {text.slice(lastIndex, match.index)}
         </span>
       );
     }
     const token = match[0];
-    let cls = "text-[#e5b583]"; // numbers
+    let cls = "text-[#9e471a]"; // numbers
     if (token.startsWith('"')) {
-      cls = match[2] ? "text-[#d4d7de]" : "text-[#8fd1b0]";
+      cls = match[2] ? "text-[#181818] font-medium" : "text-[#1b6e4a]";
     } else if (token === "true" || token === "false") {
-      cls = "text-[#f08b72]";
+      cls = "text-[#b44730]";
     } else if (token === "null") {
-      cls = "text-[#6d727e]";
+      cls = "text-[#8c8b85]";
     }
     parts.push(
       <span key={key++} className={cls}>
@@ -50,7 +50,7 @@ function renderHighlightedJson(text: string): ReactNode[] {
 
   if (lastIndex < text.length) {
     parts.push(
-      <span key={key++} className="text-[#7c818d]">
+      <span key={key++} className="text-[#646464]">
         {text.slice(lastIndex)}
       </span>
     );
@@ -100,14 +100,14 @@ export function OutputPanel({ value, hasError, onSendToInput }: OutputPanelProps
   };
 
   return (
-    <section className="flex h-full min-h-[420px] flex-col bg-[#090a0c]">
+    <section className="flex h-full min-h-[420px] flex-col bg-[#ffffff]">
       {/* Panel header */}
-      <div className="flex h-11 items-center justify-between gap-2 border-b border-[#212329] px-5">
+      <div className="flex h-11 items-center justify-between gap-2 border-b border-[#e4e3de] px-5">
         <div className="flex items-center gap-2.5">
-          <h2 className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#c5c9d2]">
+          <h2 className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#181818]">
             {t.output.title}
           </h2>
-          <span className="font-mono text-[11px] tabular-nums text-[#5f6470]">
+          <span className="font-mono text-[11px] tabular-nums text-[#8c8b85]">
             {byteLength} B
           </span>
           {isJson && (
@@ -117,20 +117,20 @@ export function OutputPanel({ value, hasError, onSendToInput }: OutputPanelProps
                 onClick={() => setViewMode("pretty")}
                 className={`transition ${
                   viewMode === "pretty"
-                    ? "text-[#f4f5f7]"
-                    : "text-[#5f6470] hover:text-[#989ca6]"
+                    ? "text-[#181818] underline decoration-[#b44730] underline-offset-4"
+                    : "text-[#8c8b85] hover:text-[#181818]"
                 }`}
               >
                 {t.output.prettyView}
               </button>
-              <span className="text-[#32353e]">/</span>
+              <span className="text-[#cecdc7]">/</span>
               <button
                 type="button"
                 onClick={() => setViewMode("raw")}
                 className={`transition ${
                   viewMode === "raw"
-                    ? "text-[#f4f5f7]"
-                    : "text-[#5f6470] hover:text-[#989ca6]"
+                    ? "text-[#181818] underline decoration-[#b44730] underline-offset-4"
+                    : "text-[#8c8b85] hover:text-[#181818]"
                 }`}
               >
                 {t.output.rawView}
@@ -145,7 +145,7 @@ export function OutputPanel({ value, hasError, onSendToInput }: OutputPanelProps
             onClick={onSendToInput}
             disabled={!value}
             title={t.output.sendToInput}
-            className="text-[#7c818d] transition hover:text-[#f4f5f7] disabled:opacity-30"
+            className="text-[#646464] transition hover:text-[#181818] disabled:opacity-30"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
           </button>
@@ -154,7 +154,7 @@ export function OutputPanel({ value, hasError, onSendToInput }: OutputPanelProps
             onClick={handleDownload}
             disabled={!value}
             title={t.output.download}
-            className="text-[#7c818d] transition hover:text-[#f4f5f7] disabled:opacity-30"
+            className="text-[#646464] transition hover:text-[#181818] disabled:opacity-30"
           >
             <Download className="h-3.5 w-3.5" />
           </button>
@@ -162,12 +162,12 @@ export function OutputPanel({ value, hasError, onSendToInput }: OutputPanelProps
             type="button"
             onClick={handleCopy}
             disabled={!value}
-            className="inline-flex items-center gap-1.5 font-mono text-[11px] text-[#e4e6eb] transition hover:text-[#46c989] disabled:opacity-30"
+            className="inline-flex items-center gap-1.5 font-mono text-[11px] font-medium text-[#181818] transition hover:text-[#1b7f52] disabled:opacity-30"
           >
             {copied ? (
               <>
-                <Check className="h-3.5 w-3.5 text-[#46c989]" />
-                <span className="text-[#46c989]">{t.output.copied}</span>
+                <Check className="h-3.5 w-3.5 text-[#1b7f52]" />
+                <span className="text-[#1b7f52]">{t.output.copied}</span>
               </>
             ) : (
               <>
@@ -180,7 +180,7 @@ export function OutputPanel({ value, hasError, onSendToInput }: OutputPanelProps
       </div>
 
       {hasError && (
-        <div className="border-b border-[#f05a3c]/25 bg-[#f05a3c]/[0.08] px-5 py-2 font-mono text-[11px] text-[#ff9580]">
+        <div className="border-b border-[#b44730]/20 bg-[#b44730]/[0.06] px-5 py-2 font-mono text-[11px] text-[#8c2e1c]">
           {t.output.errorBanner}
         </div>
       )}
@@ -188,20 +188,20 @@ export function OutputPanel({ value, hasError, onSendToInput }: OutputPanelProps
       {/* Body */}
       <div className="flex-1 overflow-auto p-5">
         {value ? (
-          <pre className="font-mono text-[12.5px] leading-[1.7] whitespace-pre-wrap break-words text-[#e4e6eb]">
+          <pre className="font-mono text-[12.5px] leading-[1.7] whitespace-pre-wrap break-words text-[#181818]">
             {isJson && viewMode === "pretty"
               ? renderHighlightedJson(value)
               : value}
           </pre>
         ) : (
-          <div className="flex h-full min-h-[300px] items-center justify-center font-mono text-xs text-[#4e535e]">
+          <div className="flex h-full min-h-[300px] items-center justify-center font-mono text-xs text-[#8c8b85]">
             {t.output.empty}
           </div>
         )}
       </div>
 
       {/* Footer */}
-      <div className="flex h-9 items-center justify-between border-t border-[#212329] px-5 font-mono text-[10.5px] text-[#5f6470]">
+      <div className="flex h-9 items-center justify-between border-t border-[#e4e3de] bg-[#f8f8f6] px-5 font-mono text-[10.5px] text-[#8c8b85]">
         <span>{isJson ? "JSON" : "TEXT"}</span>
         <span className="tabular-nums">
           {value.length} {t.output.chars}

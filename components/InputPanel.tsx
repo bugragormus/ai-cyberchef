@@ -57,16 +57,16 @@ export function InputPanel({ value, onChange, signals }: InputPanelProps) {
       onDragLeave={() => setIsDragging(false)}
       onDrop={handleDrop}
       className={`flex h-full min-h-[420px] flex-col transition-colors ${
-        isDragging ? "bg-[#12141a]" : "bg-[#090a0c]"
+        isDragging ? "bg-[#f2f1ed]" : "bg-[#ffffff]"
       }`}
     >
       {/* Panel header */}
-      <div className="flex h-11 items-center justify-between gap-2 border-b border-[#212329] px-5">
+      <div className="flex h-11 items-center justify-between gap-2 border-b border-[#e4e3de] px-5">
         <div className="flex items-center gap-2.5">
-          <h2 className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#c5c9d2]">
+          <h2 className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#181818]">
             {t.input.title}
           </h2>
-          <span className="font-mono text-[11px] text-[#5f6470]">
+          <span className="font-mono text-[11px] text-[#8c8b85]">
             {byteLength} B
           </span>
         </div>
@@ -86,7 +86,7 @@ export function InputPanel({ value, onChange, signals }: InputPanelProps) {
           <button
             type="button"
             onClick={() => fileInputRef.current?.click()}
-            className="inline-flex items-center gap-1.5 font-mono text-[11px] text-[#989ca6] transition hover:text-[#f4f5f7]"
+            className="inline-flex items-center gap-1.5 font-mono text-[11px] text-[#646464] transition hover:text-[#181818]"
           >
             <FileUp className="h-3.5 w-3.5" />
             <span>{t.input.uploadFile}</span>
@@ -96,7 +96,7 @@ export function InputPanel({ value, onChange, signals }: InputPanelProps) {
             onClick={() => onChange("")}
             disabled={!value}
             title={t.input.clear}
-            className="text-[#5f6470] transition hover:text-[#f4f5f7] disabled:opacity-30"
+            className="text-[#8c8b85] transition hover:text-[#181818] disabled:opacity-30"
           >
             <X className="h-3.5 w-3.5" />
           </button>
@@ -110,20 +110,20 @@ export function InputPanel({ value, onChange, signals }: InputPanelProps) {
           onChange={(e) => onChange(e.target.value)}
           placeholder={t.input.placeholder}
           spellCheck={false}
-          className="h-full min-h-[300px] w-full resize-none bg-transparent p-5 font-mono text-[12.5px] leading-[1.7] text-[#e4e6eb] placeholder:text-[#4e535e] focus:outline-none"
+          className="h-full min-h-[300px] w-full resize-none bg-transparent p-5 font-mono text-[12.5px] leading-[1.7] text-[#181818] placeholder:text-[#8c8b85] focus:outline-none"
         />
         {isDragging && (
-          <div className="pointer-events-none absolute inset-4 flex items-center justify-center rounded-[6px] border border-dashed border-[#f05a3c] bg-[#090a0c]/90 font-mono text-xs text-[#f4f5f7]">
+          <div className="pointer-events-none absolute inset-4 flex items-center justify-center rounded-[6px] border border-dashed border-[#b44730] bg-[#f8f8f6]/95 font-mono text-xs text-[#181818]">
             {t.input.dropHint}
           </div>
         )}
       </div>
 
       {/* Footer */}
-      <div className="flex h-9 items-center justify-between gap-2 border-t border-[#212329] px-5 font-mono text-[10.5px] text-[#5f6470]">
+      <div className="flex h-9 items-center justify-between gap-2 border-t border-[#e4e3de] bg-[#f8f8f6] px-5 font-mono text-[10.5px] text-[#8c8b85]">
         <div className="flex min-w-0 items-center gap-1.5 truncate">
           <span>{t.input.detected}:</span>
-          <span className="truncate text-[#989ca6]">
+          <span className="truncate text-[#181818]">
             {detected.length > 0 ? detected.join(" · ") : t.input.noneDetected}
           </span>
         </div>

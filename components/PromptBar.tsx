@@ -55,11 +55,11 @@ export function PromptBar({
   };
 
   return (
-    <section className="border-b border-[#212329] bg-[#0c0d10]">
+    <section className="border-b border-[#e4e3de] bg-[#f2f1ed]">
       <div className="mx-auto max-w-[1680px] px-5 py-4 sm:px-6">
         <form onSubmit={handleSubmit} className="flex flex-col gap-2.5 sm:flex-row">
           <div className="relative flex-1">
-            <span className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 font-mono text-xs text-[#f05a3c]">
+            <span className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 font-mono text-xs font-medium text-[#b44730]">
               &gt;_
             </span>
             <input
@@ -70,7 +70,7 @@ export function PromptBar({
                 if (localError) setLocalError(null);
               }}
               placeholder={t.prompt.placeholder}
-              className="h-11 w-full rounded-[6px] border border-[#2a2d35] bg-[#090a0c] pl-10 pr-4 text-[13.5px] text-[#f4f5f7] placeholder:text-[#585d68] transition-colors focus:border-[#5a5e6b] focus:outline-none"
+              className="h-11 w-full rounded-[6px] border border-[#cecdc7] bg-[#ffffff] pl-10 pr-4 text-[13.5px] text-[#181818] placeholder:text-[#8c8b85] transition-colors focus:border-[#b44730] focus:outline-none"
             />
           </div>
 
@@ -78,7 +78,7 @@ export function PromptBar({
             <button
               type="submit"
               disabled={isPlanning}
-              className="flex h-11 flex-1 items-center justify-center gap-2 rounded-[6px] bg-[#f4f5f7] px-4 text-[13px] font-semibold tracking-[-0.01em] text-[#090a0c] transition hover:bg-white disabled:opacity-50 sm:flex-none"
+              className="flex h-11 flex-1 items-center justify-center gap-2 rounded-[6px] border border-[#181818] bg-[#181818] px-4 text-[13px] font-medium tracking-[-0.01em] text-[#ffffff] transition hover:bg-[#2c2c2c] disabled:opacity-50 sm:flex-none"
             >
               {isPlanning ? (
                 <>
@@ -97,7 +97,7 @@ export function PromptBar({
               type="button"
               onClick={onReset}
               title={t.prompt.clearRecipe}
-              className="flex h-11 items-center justify-center gap-1.5 rounded-[6px] border border-[#2a2d35] bg-transparent px-3 text-[12px] font-medium text-[#989ca6] transition hover:border-[#414552] hover:text-[#f4f5f7]"
+              className="flex h-11 items-center justify-center gap-1.5 rounded-[6px] border border-[#cecdc7] bg-[#ffffff] px-3 text-[12px] font-medium text-[#181818] transition hover:border-[#8c8b85] hover:bg-[#f8f8f6]"
             >
               <RotateCcw className="h-3.5 w-3.5" />
               <span className="hidden md:inline">{t.prompt.clearRecipe}</span>
@@ -107,12 +107,12 @@ export function PromptBar({
 
         {/* Quiet monospace telemetry strip */}
         <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 font-mono text-[11px]">
-          <div className="flex flex-wrap items-center gap-2 text-[#6d727e]">
-            <span className="text-[#46c989]">{t.prompt.noPayloadSent}</span>
-            <span className="text-[#2a2d35]">·</span>
+          <div className="flex flex-wrap items-center gap-2 text-[#646464]">
+            <span className="font-medium text-[#1b7f52]">{t.prompt.noPayloadSent}</span>
+            <span className="text-[#cecdc7]">·</span>
             <span>
               {t.prompt.signalsLabel}:{" "}
-              <span className="text-[#c5c9d2]">
+              <span className="text-[#181818]">
                 {signalChips.length > 0
                   ? signalChips.join(", ")
                   : `${signals.length} ${t.input.chars}`}
@@ -120,23 +120,23 @@ export function PromptBar({
             </span>
           </div>
 
-          <span className="text-[#5f6470]">
+          <span className="text-[#8c8b85]">
             {aiConfigured ? t.prompt.modeHintAi : t.prompt.modeHintLocal}
           </span>
         </div>
 
         {localError && (
-          <p className="mt-2 font-mono text-[11px] text-[#f05a3c]">{localError}</p>
+          <p className="mt-2 font-mono text-[11px] text-[#b44730]">{localError}</p>
         )}
 
         {lastPlan && (
-          <div className="mt-2.5 flex flex-wrap items-center gap-2 border-l-2 border-[#f05a3c] pl-3 font-mono text-[11px]">
-            <span className="uppercase tracking-[0.06em] text-[#f4f5f7]">
+          <div className="mt-2.5 flex flex-wrap items-center gap-2 border-l-2 border-[#b44730] pl-3 font-mono text-[11px]">
+            <span className="font-semibold uppercase tracking-[0.06em] text-[#181818]">
               {lastPlan.source === "ai" ? "AI" : "LOCAL"}
             </span>
-            <span className="text-[#989ca6]">{lastPlan.summary}</span>
+            <span className="text-[#646464]">{lastPlan.summary}</span>
             {lastPlan.warnings.map((w, idx) => (
-              <span key={idx} className="text-[#d99b52]">
+              <span key={idx} className="text-[#9e471a]">
                 — {w}
               </span>
             ))}

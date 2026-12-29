@@ -29,8 +29,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${geist.variable} ${geistMono.variable} dark`}>
-      <body className="font-sans bg-[#090a0c] text-[#f4f5f7]">
+    <html lang="en" className={`${geist.variable} ${geistMono.variable}`}>
+      <body className="font-sans bg-[#f8f8f6] text-[#181818]">
         <LocaleProvider>{children}</LocaleProvider>
       </body>
     </html>

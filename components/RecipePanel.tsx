@@ -35,14 +35,14 @@ export function RecipePanel({
   const [pickerOpen, setPickerOpen] = useState(false);
 
   return (
-    <section className="flex h-full min-h-[420px] flex-col bg-[#0c0d10]">
+    <section className="flex h-full min-h-[420px] flex-col bg-[#f8f8f6]">
       {/* Panel header */}
-      <div className="flex h-11 items-center justify-between gap-2 border-b border-[#212329] px-5">
+      <div className="flex h-11 items-center justify-between gap-2 border-b border-[#e4e3de] px-5">
         <div className="flex items-center gap-2.5">
-          <h2 className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#c5c9d2]">
+          <h2 className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#181818]">
             {t.recipe.title}
           </h2>
-          <span className="font-mono text-[11px] tabular-nums text-[#5f6470]">
+          <span className="font-mono text-[11px] tabular-nums text-[#8c8b85]">
             {steps.length}
           </span>
         </div>
@@ -50,7 +50,7 @@ export function RecipePanel({
         <button
           type="button"
           onClick={() => setPickerOpen(true)}
-          className="inline-flex items-center gap-1 font-mono text-[11px] text-[#e4e6eb] transition hover:text-[#f05a3c]"
+          className="inline-flex items-center gap-1 font-mono text-[11px] font-medium text-[#181818] transition hover:text-[#b44730]"
         >
           <Plus className="h-3.5 w-3.5" />
           <span>{t.recipe.addStep}</span>
@@ -61,16 +61,16 @@ export function RecipePanel({
       <div className="flex-1 overflow-y-auto">
         {steps.length === 0 ? (
           <div className="flex h-full min-h-[300px] flex-col items-center justify-center px-6 text-center">
-            <p className="text-[13px] font-medium text-[#c5c9d2]">
+            <p className="text-[13px] font-medium text-[#181818]">
               {t.recipe.emptyTitle}
             </p>
-            <p className="mt-1 max-w-xs text-[12px] text-[#5f6470]">
+            <p className="mt-1 max-w-xs text-[12px] text-[#646464]">
               {t.recipe.emptyDesc}
             </p>
             <button
               type="button"
               onClick={() => setPickerOpen(true)}
-              className="mt-4 inline-flex items-center gap-1.5 rounded-[6px] border border-[#2a2d35] px-3 py-1.5 font-mono text-[11px] text-[#e4e6eb] transition hover:border-[#414552]"
+              className="mt-4 inline-flex items-center gap-1.5 rounded-[6px] border border-[#cecdc7] bg-[#ffffff] px-3 py-1.5 font-mono text-[11px] text-[#181818] transition hover:border-[#8c8b85]"
             >
               <Plus className="h-3.5 w-3.5" />
               {t.recipe.addStep}
@@ -97,19 +97,19 @@ export function RecipePanel({
       </div>
 
       {/* Footer */}
-      <div className="flex h-9 items-center justify-between border-t border-[#212329] px-5 font-mono text-[10.5px] text-[#5f6470]">
+      <div className="flex h-9 items-center justify-between border-t border-[#e4e3de] bg-[#f8f8f6] px-5 font-mono text-[10.5px] text-[#8c8b85]">
         <span>
           {t.recipe.totalTime}{" "}
-          <span className="tabular-nums text-[#c5c9d2]">
+          <span className="tabular-nums text-[#181818]">
             {result ? `${result.totalDurationMs.toFixed(2)} ms` : "0.00 ms"}
           </span>
         </span>
         {result?.hasError ? (
-          <span className="uppercase text-[#f05a3c]">
+          <span className="font-medium uppercase text-[#b44730]">
             {t.recipe.step} {(result.failedStepIndex ?? 0) + 1} ERR
           </span>
         ) : (
-          <span className={steps.length > 0 ? "text-[#46c989]" : "text-[#5f6470]"}>
+          <span className={steps.length > 0 ? "font-medium text-[#1b7f52]" : "text-[#8c8b85]"}>
             {steps.length > 0 ? "OK" : "IDLE"}
           </span>
         )}
