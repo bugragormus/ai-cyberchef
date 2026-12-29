@@ -77,6 +77,17 @@ export interface Dictionary {
     saved: string;
     privacyNote: string;
   };
+  palette: {
+    placeholder: string;
+    hint: string;
+    groupActions: string;
+    groupScenarios: string;
+    groupOperations: string;
+    toggleLocale: string;
+    copyOutput: string;
+    resetRecipe: string;
+    empty: string;
+  };
   output: {
     title: string;
     copy: string;
@@ -186,6 +197,17 @@ export const en: Dictionary = {
     privacyNote:
       "Stored strictly in your browser localStorage. Never logged or saved on any server. Raw input data is still never sent.",
   },
+  palette: {
+    placeholder: "Search actions, scenarios, or operations…",
+    hint: "⌘K",
+    groupActions: "Actions",
+    groupScenarios: "Demo Scenarios",
+    groupOperations: "Add Operation",
+    toggleLocale: "Switch language (EN / TR)",
+    copyOutput: "Copy output",
+    resetRecipe: "Reset recipe",
+    empty: "No matching commands.",
+  },
   output: {
     title: "Output",
     copy: "Copy",
@@ -285,15 +307,39 @@ export const en: Dictionary = {
       label: "Redact Secrets",
       description: "Mask emails, IPv4 addresses, Bearer tokens, and API keys.",
     },
+    rot13_caesar: {
+      label: "ROT13 / Caesar",
+      description: "Shift ASCII letters by a configurable offset (default 13).",
+    },
+    url_query_to_json: {
+      label: "URL Query → JSON",
+      description: "Parse URL query parameters into structured JSON.",
+    },
+    xml_pretty: {
+      label: "XML Beautify",
+      description: "Indent and format XML or HTML markup cleanly.",
+    },
+    csv_to_json: {
+      label: "CSV → JSON",
+      description: "Convert delimited rows (CSV/TSV) into a JSON array.",
+    },
+    text_stats: {
+      label: "Stats & Entropy",
+      description: "Compute length, words, lines, unique chars, and Shannon entropy.",
+    },
   },
   params: {
     pattern: "Pattern",
     group: "Capture group",
     allMatches: "All matches",
+    shift: "Shift",
     delimiter: "Delimiter",
     delimiter_space: "Space",
     delimiter_none: "None",
     delimiter_colon: "Colon (:)",
+    delimiter_comma: "Comma (,)",
+    delimiter_semicolon: "Semicolon (;)",
+    delimiter_tab: "Tab",
     indent: "Indent",
     format: "Format",
     date_iso: "ISO 8601 (UTC)",

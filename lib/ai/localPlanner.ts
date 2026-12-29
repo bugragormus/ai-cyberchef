@@ -65,6 +65,11 @@ export function buildLocalRecipe(
     sha256: /sha-?256|hash|özet|digest/.test(p),
     sha512: /sha-?512/.test(p),
     redact: /redact|mask|maskele|gizle|secret|sır|pii|email|e-posta|\bip\b|api.?key/.test(p),
+    rot13: /rot13|caesar|sezar/.test(p),
+    queryToJson: /query.*json|sorgu.*json|params.*json/.test(p),
+    xmlPretty: /\bxml\b|html.*(pretty|format|biçim)/.test(p),
+    csvToJson: /\bcsv\b|\btsv\b/.test(p),
+    stats: /entropy|entropi|stats|istatistik/.test(p),
   };
 
   // JWT short-circuit (already decodes Base64URL and enriches timestamps)
@@ -230,6 +235,42 @@ export function buildLocalRecipe(
       steps,
       "sha256_hash",
       tr ? "SHA-256 özeti hesapla" : "Compute SHA-256 digest"
+    );
+  }
+  if (mentions.rot13) {
+    addIfMissing(
+      steps,
+      "rot13_caesar",
+      tr ? "ROT13 / Sezar kaydırmasını uygula" : "Apply ROT13 / Caesar shift",
+      { shift: 13 }
+    );
+  }
+  if (mentions.queryToJson) {
+    addIfMissing(
+      steps,
+      "url_query_to_json",
+      tr ? "URL query parametrelerini JSON'a çevir" : "Parse URL query parameters to JSON"
+    );
+  }
+  if (mentions.xmlPretty) {
+    addIfMissing(
+      steps,
+      "xml_pretty",
+      tr ? "XML/HTML verisini biçimlendir" : "Format XML/HTML markup"
+    );
+  }
+  if (mentions.csvToJson) {
+    addIfMissing(
+      steps,
+      "csv_to_json",
+      tr ? "CSV satırlarını JSON dizisine çevir" : "Convert CSV rows to JSON array"
+    );
+  }
+  if (mentions.stats) {
+    addIfMissing(
+      steps,
+      "text_stats",
+      tr ? "Metin istatistikleri ve Shannon entropisini hesapla" : "Compute text stats and Shannon entropy"
     );
   }
 

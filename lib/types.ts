@@ -45,7 +45,12 @@ export type OperationId =
   | "unix_to_date"
   | "sha256_hash"
   | "sha512_hash"
-  | "secret_redact";
+  | "secret_redact"
+  | "rot13_caesar"
+  | "url_query_to_json"
+  | "xml_pretty"
+  | "csv_to_json"
+  | "text_stats";
 
 export interface RecipeStep {
   id: string;

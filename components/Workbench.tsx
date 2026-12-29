@@ -8,6 +8,7 @@ import { InputPanel } from "./InputPanel";
 import { RecipePanel } from "./RecipePanel";
 import { OutputPanel } from "./OutputPanel";
 import { ByokModal } from "./ByokModal";
+import { CommandPalette } from "./CommandPalette";
 import { DEMO_SCENARIOS } from "@/lib/scenarios";
 import { detectFormats } from "@/lib/engine/detectFormats";
 import { runPipeline } from "@/lib/engine/runPipeline";
@@ -41,7 +42,7 @@ function hydrateScenarioSteps(scenario: DemoScenario, locale: "en" | "tr"): Reci
 }
 
 export function Workbench() {
-  const { locale, t } = useLocale();
+  const { locale, toggleLocale, t } = useLocale();
   const initialScenario = DEMO_SCENARIOS[0];
 
   const [input, setInput] = useState<string>(initialScenario.input);
@@ -57,6 +58,7 @@ export function Workbench() {
   const [aiConfigured, setAiConfigured] = useState<boolean | null>(null);
   const [byokKey, setByokKey] = useState<string>("");
   const [byokOpen, setByokOpen] = useState(false);
+  const [paletteOpen, setPaletteOpen] = useState(false);
   const [lastPlan, setLastPlan] = useState<{
     source: PlannerSource;
     summary: string;
@@ -92,6 +94,20 @@ export function Workbench() {
         }
       }
     }
+  }, []);
+
+  // Global Cmd+K / Ctrl+K shortcut for Command Palette
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setPaletteOpen((prev) => !prev);
+      } else if (e.key === "Escape") {
+        setPaletteOpen(false);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
   }, []);
 
   // Check whether server has GEMINI_API_KEY configured (read-only status check)
@@ -307,6 +323,7 @@ export function Workbench() {
         aiConfigured={aiConfigured}
         hasByokKey={Boolean(byokKey)}
         onOpenByok={() => setByokOpen(true)}
+        onOpenPalette={() => setPaletteOpen(true)}
       />
 
       <PromptBar
@@ -400,6 +417,20 @@ export function Workbench() {
         onClose={() => setByokOpen(false)}
         apiKey={byokKey}
         onSaveKey={handleSaveByokKey}
+      />
+
+      <CommandPalette
+        open={paletteOpen}
+        onClose={() => setPaletteOpen(false)}
+        onSelectScenario={handleSelectScenario}
+        onAddOperation={handleAddStep}
+        onToggleLocale={toggleLocale}
+        onCopyOutput={() => {
+          if (pipelineResult?.finalOutput) {
+            navigator.clipboard?.writeText(pipelineResult.finalOutput).catch(() => {});
+          }
+        }}
+        onResetRecipe={handleReset}
       />
     </div>
   );

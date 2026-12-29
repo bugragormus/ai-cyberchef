@@ -276,8 +276,8 @@ export function RecipeStepCard({
                   <span>{label}</span>
                   <input
                     type="number"
-                    min={0}
-                    max={8}
+                    min={field.key === "shift" ? -25 : 0}
+                    max={field.key === "shift" ? 25 : 8}
                     value={Number(val)}
                     onChange={(e) =>
                       onParamChange(field.key, Number(e.target.value) || 0)

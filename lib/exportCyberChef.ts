@@ -40,6 +40,15 @@ function mapStepToCyberChef(step: RecipeStep): CyberChefOpEntry | null {
     jwt_decode: () => ({ op: "JWT_Decode", args: [] }),
     sha256_hash: () => ({ op: "SHA2", args: ["256", 64, 160] }),
     sha512_hash: () => ({ op: "SHA2", args: ["512", 64, 160] }),
+    rot13_caesar: () => ({
+      op: "ROT13",
+      args: [true, true, false, Number(step.params.shift ?? 13)],
+    }),
+    xml_pretty: () => ({
+      op: "XML_Beautify",
+      args: [" ".repeat(Math.max(0, Number(step.params.indent ?? 2)))],
+    }),
+    text_stats: () => ({ op: "Entropy", args: ["Shannon scale"] }),
     regex_extract: () => ({
       op: "Regular_expression",
       args: [

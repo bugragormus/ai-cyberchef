@@ -7,9 +7,15 @@ interface HeaderProps {
   aiConfigured: boolean | null;
   hasByokKey: boolean;
   onOpenByok: () => void;
+  onOpenPalette: () => void;
 }
 
-export function Header({ aiConfigured, hasByokKey, onOpenByok }: HeaderProps) {
+export function Header({
+  aiConfigured,
+  hasByokKey,
+  onOpenByok,
+  onOpenPalette,
+}: HeaderProps) {
   const { locale, setLocale, t } = useLocale();
 
   return (
@@ -31,8 +37,16 @@ export function Header({ aiConfigured, hasByokKey, onOpenByok }: HeaderProps) {
           </span>
         </div>
 
-        {/* Right metadata + BYOK + language switch */}
-        <div className="flex shrink-0 items-center gap-4">
+        {/* Right metadata + palette + BYOK + language switch */}
+        <div className="flex shrink-0 items-center gap-3.5">
+          <button
+            type="button"
+            onClick={onOpenPalette}
+            className="hidden items-center gap-1 rounded-[5px] border border-[#e4e3de] bg-[#ffffff] px-2 py-1 font-mono text-[10.5px] text-[#646464] transition hover:border-[#cecdc7] hover:text-[#181818] sm:inline-flex"
+          >
+            {t.palette.hint}
+          </button>
+
           <button
             type="button"
             onClick={onOpenByok}

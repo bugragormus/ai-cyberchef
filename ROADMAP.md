@@ -20,9 +20,10 @@
 - [x] **Drag-and-Drop Reorder:** Smooth drag handles on recipe cards
 - [x] **Inline Diff View:** Compare step `N-1` vs step `N` inline with byte delta
 
-## v2.0 (Ideas & Community Wishlist)
-- [ ] Additional operations (`ROT13 / Caesar`, `YAML ↔ JSON`, `XML Pretty`, `URL Query → JSON`, `CSV → JSON`)
+## v2.0 (Completed & Next Ideas)
+- [x] Additional operations (`ROT13 / Caesar`, `URL Query → JSON`, `XML Pretty`, `CSV → JSON`, `Stats & Entropy`)
+- [x] Keyboard command palette (`Cmd+K` / `Ctrl+K`)
+- [x] Automated unit test suite (`npm test` via Node 22 built-in test runner)
+- [ ] `YAML ↔ JSON` converter
 - [ ] JWT expiration live countdown badge
 - [ ] Additional language packs (`de`, `es`, `fr`)
-- [ ] Keyboard command palette (`Cmd+K`)
-- [ ] Automated unit test suite (Vitest) for all operations and planner rules

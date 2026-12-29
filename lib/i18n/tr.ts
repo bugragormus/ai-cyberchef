@@ -81,6 +81,17 @@ export const tr: Dictionary = {
     privacyNote:
       "Yalnızca tarayıcının localStorage alanında tutulur. Sunucuda saklanmaz veya loglanmaz. Ham veriniz yine asla dışarı çıkmaz.",
   },
+  palette: {
+    placeholder: "Komut, senaryo veya operasyon ara…",
+    hint: "⌘K",
+    groupActions: "Eylemler",
+    groupScenarios: "Demo Senaryoları",
+    groupOperations: "Operasyon Ekle",
+    toggleLocale: "Dil değiştir (EN / TR)",
+    copyOutput: "Çıktıyı kopyala",
+    resetRecipe: "Tarifi sıfırla",
+    empty: "Eşleşen komut bulunamadı.",
+  },
   output: {
     title: "Final Çıktı",
     copy: "Kopyala",
@@ -180,15 +191,39 @@ export const tr: Dictionary = {
       label: "Sırları Maskele",
       description: "E-posta, IPv4, Bearer token ve API anahtarlarını gizler.",
     },
+    rot13_caesar: {
+      label: "ROT13 / Sezar",
+      description: "Harfleri ayarlanabilir kaydırma ile şifreler/çözer (varsayılan 13).",
+    },
+    url_query_to_json: {
+      label: "URL Query → JSON",
+      description: "URL sorgu parametrelerini düzenli JSON nesnesine çevirir.",
+    },
+    xml_pretty: {
+      label: "XML Güzelleştir",
+      description: "XML veya HTML yapısını okunabilir biçimde girintiler.",
+    },
+    csv_to_json: {
+      label: "CSV → JSON",
+      description: "Ayırıcılı satırları (CSV/TSV) JSON dizisine dönüştürür.",
+    },
+    text_stats: {
+      label: "İstatistik & Entropi",
+      description: "Uzunluk, kelime, satır, tekil karakter ve Shannon entropisini hesaplar.",
+    },
   },
   params: {
     pattern: "Desen (Regex)",
     group: "Yakalama grubu",
     allMatches: "Tüm eşleşmeler",
+    shift: "Kaydırma",
     delimiter: "Ayırıcı",
     delimiter_space: "Boşluk",
     delimiter_none: "Yok",
     delimiter_colon: "İki nokta (:)",
+    delimiter_comma: "Virgül (,)",
+    delimiter_semicolon: "Noktalı virgül (;)",
+    delimiter_tab: "Sekme (Tab)",
     indent: "Girinti",
     format: "Biçim",
     date_iso: "ISO 8601 (UTC)",

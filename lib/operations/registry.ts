@@ -17,6 +17,13 @@ import { jsonMinify, jsonPretty, jwtDecode, regexExtract } from "./parsing";
 import { unixToDate } from "./time";
 import { sha256Hash, sha512Hash } from "./crypto";
 import { secretRedact } from "./privacy";
+import {
+  csvToJson,
+  rot13Caesar,
+  textStats,
+  urlQueryToJson,
+  xmlPretty,
+} from "./text";
 
 export const OPERATIONS: Record<OperationId, OperationDefinition> = {
   regex_extract: {
@@ -175,6 +182,47 @@ export const OPERATIONS: Record<OperationId, OperationDefinition> = {
       { key: "ips", type: "boolean", defaultValue: true },
     ],
     run: secretRedact,
+  },
+  rot13_caesar: {
+    id: "rot13_caesar",
+    category: "crypto",
+    params: [{ key: "shift", type: "number", defaultValue: 13 }],
+    run: rot13Caesar,
+  },
+  url_query_to_json: {
+    id: "url_query_to_json",
+    category: "parsing",
+    params: [],
+    run: (input) => urlQueryToJson(input),
+  },
+  xml_pretty: {
+    id: "xml_pretty",
+    category: "parsing",
+    params: [{ key: "indent", type: "number", defaultValue: 2 }],
+    run: xmlPretty,
+  },
+  csv_to_json: {
+    id: "csv_to_json",
+    category: "parsing",
+    params: [
+      {
+        key: "delimiter",
+        type: "select",
+        defaultValue: ",",
+        options: [
+          { value: ",", labelKey: "delimiter_comma" },
+          { value: ";", labelKey: "delimiter_semicolon" },
+          { value: "\\t", labelKey: "delimiter_tab" },
+        ],
+      },
+    ],
+    run: csvToJson,
+  },
+  text_stats: {
+    id: "text_stats",
+    category: "parsing",
+    params: [],
+    run: (input) => textStats(input),
   },
 };
 
