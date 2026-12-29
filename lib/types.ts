@@ -50,7 +50,9 @@ export type OperationId =
   | "url_query_to_json"
   | "xml_pretty"
   | "csv_to_json"
-  | "text_stats";
+  | "text_stats"
+  | "yaml_to_json"
+  | "json_to_yaml";
 
 export interface RecipeStep {
   id: string;

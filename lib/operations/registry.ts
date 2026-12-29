@@ -24,6 +24,7 @@ import {
   urlQueryToJson,
   xmlPretty,
 } from "./text";
+import { jsonToYaml, yamlToJson } from "./yaml";
 
 export const OPERATIONS: Record<OperationId, OperationDefinition> = {
   regex_extract: {
@@ -223,6 +224,18 @@ export const OPERATIONS: Record<OperationId, OperationDefinition> = {
     category: "parsing",
     params: [],
     run: (input) => textStats(input),
+  },
+  yaml_to_json: {
+    id: "yaml_to_json",
+    category: "parsing",
+    params: [],
+    run: (input) => yamlToJson(input),
+  },
+  json_to_yaml: {
+    id: "json_to_yaml",
+    category: "parsing",
+    params: [],
+    run: (input) => jsonToYaml(input),
   },
 };
 

@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { rot13Caesar, urlQueryToJson, xmlPretty, csvToJson, textStats } from "../lib/operations/text.ts";
+import { yamlToJson, jsonToYaml } from "../lib/operations/yaml.ts";
 import { base64Encode, base64Decode, hexEncode, hexDecode, urlEncode, urlDecode } from "../lib/operations/encoding.ts";
 import { gzipCompress, gzipDecompress } from "../lib/operations/compression.ts";
 import { jsonPretty, jwtDecode, regexExtract } from "../lib/operations/parsing.ts";
@@ -94,4 +95,25 @@ test("pipeline + format detection + local planner + hash sharing", async () => {
   ]);
   assert.equal(exported.mappedCount, 2);
   assert.ok(exported.url.startsWith("https://gchq.github.io/CyberChef/#recipe="));
+});
+
+test("yaml <-> json roundtrip with nested mappings and lists", () => {
+  const yaml = [
+    "# sample config",
+    "service: ai-cyberchef",
+    "port: 3000",
+    "enabled: true",
+    "tags:",
+    "  - privacy",
+    "  - local",
+  ].join("\n");
+  const json = yamlToJson(yaml);
+  const parsed = JSON.parse(json);
+  assert.equal(parsed.service, "ai-cyberchef");
+  assert.equal(parsed.port, 3000);
+  assert.equal(parsed.enabled, true);
+  assert.deepEqual(parsed.tags, ["privacy", "local"]);
+
+  const backToYaml = jsonToYaml(json);
+  assert.deepEqual(JSON.parse(yamlToJson(backToYaml)), parsed);
 });

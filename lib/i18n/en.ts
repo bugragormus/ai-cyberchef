@@ -100,6 +100,8 @@ export interface Dictionary {
     errorBanner: string;
     chars: string;
     bytes: string;
+    jwtExpired: string;
+    jwtValid: string;
   };
   tabs: {
     input: string;
@@ -220,6 +222,8 @@ export const en: Dictionary = {
     errorBanner: "Fix the failing step in the recipe pipeline to continue.",
     chars: "chars",
     bytes: "bytes",
+    jwtExpired: "EXPIRED",
+    jwtValid: "VALID",
   },
   tabs: {
     input: "Input",
@@ -326,6 +330,14 @@ export const en: Dictionary = {
     text_stats: {
       label: "Stats & Entropy",
       description: "Compute length, words, lines, unique chars, and Shannon entropy.",
+    },
+    yaml_to_json: {
+      label: "YAML → JSON",
+      description: "Parse YAML mappings and lists into formatted JSON.",
+    },
+    json_to_yaml: {
+      label: "JSON → YAML",
+      description: "Convert valid JSON objects and arrays into clean YAML.",
     },
   },
   params: {

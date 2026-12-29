@@ -70,6 +70,8 @@ export function buildLocalRecipe(
     xmlPretty: /\bxml\b|html.*(pretty|format|biçim)/.test(p),
     csvToJson: /\bcsv\b|\btsv\b/.test(p),
     stats: /entropy|entropi|stats|istatistik/.test(p),
+    yamlToJson: /yaml.*json/.test(p),
+    jsonToYaml: /json.*yaml|\byaml\b/.test(p) && !/yaml.*json/.test(p),
   };
 
   // JWT short-circuit (already decodes Base64URL and enriches timestamps)
@@ -271,6 +273,19 @@ export function buildLocalRecipe(
       steps,
       "text_stats",
       tr ? "Metin istatistikleri ve Shannon entropisini hesapla" : "Compute text stats and Shannon entropy"
+    );
+  }
+  if (mentions.yamlToJson) {
+    addIfMissing(
+      steps,
+      "yaml_to_json",
+      tr ? "YAML verisini JSON'a dönüştür" : "Convert YAML into JSON"
+    );
+  } else if (mentions.jsonToYaml) {
+    addIfMissing(
+      steps,
+      "json_to_yaml",
+      tr ? "JSON verisini YAML'a dönüştür" : "Convert JSON into YAML"
     );
   }
 

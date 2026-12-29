@@ -104,6 +104,8 @@ export const tr: Dictionary = {
     errorBanner: "Devam etmek için tarif zincirindeki hatalı adımı düzelt.",
     chars: "karakter",
     bytes: "bayt",
+    jwtExpired: "SÜRESİ DOLMUŞ",
+    jwtValid: "GEÇERLİ",
   },
   tabs: {
     input: "Girdi",
@@ -210,6 +212,14 @@ export const tr: Dictionary = {
     text_stats: {
       label: "İstatistik & Entropi",
       description: "Uzunluk, kelime, satır, tekil karakter ve Shannon entropisini hesaplar.",
+    },
+    yaml_to_json: {
+      label: "YAML → JSON",
+      description: "YAML yapılarını biçimlendirilmiş JSON çıktısına dönüştürür.",
+    },
+    json_to_yaml: {
+      label: "JSON → YAML",
+      description: "Geçerli JSON nesne ve dizilerini temiz YAML'a çevirir.",
     },
   },
   params: {

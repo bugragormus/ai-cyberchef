@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { ArrowLeft, Check, Copy, Download } from "lucide-react";
 import { useLocale } from "@/lib/i18n/context";
 
@@ -58,23 +58,66 @@ function renderHighlightedJson(text: string): ReactNode[] {
   return parts;
 }
 
+function formatRelativeDuration(diffMs: number, locale: "en" | "tr"): string {
+  const abs = Math.abs(diffMs);
+  const totalSec = Math.floor(abs / 1000);
+  const days = Math.floor(totalSec / 86400);
+  const hours = Math.floor((totalSec % 86400) / 3600);
+  const mins = Math.floor((totalSec % 3600) / 60);
+  const secs = totalSec % 60;
+
+  const core =
+    days > 0
+      ? `${days}d ${hours}h`
+      : hours > 0
+      ? `${hours}h ${mins}m`
+      : `${mins}m ${String(secs).padStart(2, "0")}s`;
+
+  if (locale === "tr") {
+    return diffMs < 0 ? `${core} önce` : `${core} kaldı`;
+  }
+  return diffMs < 0 ? `${core} ago` : `${core} left`;
+}
+
 export function OutputPanel({ value, hasError, onSendToInput }: OutputPanelProps) {
-  const { t } = useLocale();
+  const { locale, t } = useLocale();
   const [copied, setCopied] = useState(false);
   const [viewMode, setViewMode] = useState<"pretty" | "raw">("pretty");
+  const [nowMs, setNowMs] = useState<number>(() => Date.now());
 
   const byteLength = encoder.encode(value).length;
 
-  const isJson = useMemo(() => {
+  const { isJson, jwtExpMs } = useMemo(() => {
     const trimmed = value.trim();
-    if (!trimmed.startsWith("{") && !trimmed.startsWith("[")) return false;
+    if (!trimmed.startsWith("{") && !trimmed.startsWith("[")) {
+      return { isJson: false, jwtExpMs: null as number | null };
+    }
     try {
-      JSON.parse(trimmed);
-      return true;
+      const parsed = JSON.parse(trimmed);
+      let exp: number | null = null;
+      if (
+        parsed &&
+        typeof parsed === "object" &&
+        "payload" in parsed &&
+        parsed.payload &&
+        typeof parsed.payload === "object" &&
+        typeof parsed.payload._exp_iso === "string"
+      ) {
+        const ms = Date.parse(parsed.payload._exp_iso);
+        if (!Number.isNaN(ms)) exp = ms;
+      }
+      return { isJson: true, jwtExpMs: exp };
     } catch {
-      return false;
+      return { isJson: false, jwtExpMs: null as number | null };
     }
   }, [value]);
+
+  useEffect(() => {
+    if (jwtExpMs === null) return;
+    setNowMs(Date.now());
+    const id = window.setInterval(() => setNowMs(Date.now()), 1000);
+    return () => window.clearInterval(id);
+  }, [jwtExpMs]);
 
   const handleCopy = async () => {
     if (!value) return;
@@ -110,6 +153,20 @@ export function OutputPanel({ value, hasError, onSendToInput }: OutputPanelProps
           <span className="font-mono text-[11px] tabular-nums text-[#8c8b85]">
             {byteLength} B
           </span>
+          {jwtExpMs !== null && (() => {
+            const diff = jwtExpMs - nowMs;
+            const expired = diff < 0;
+            return (
+              <span
+                className={`font-mono text-[10.5px] font-medium tabular-nums ${
+                  expired ? "text-[#b44730]" : "text-[#1b7f52]"
+                }`}
+              >
+                {expired ? t.output.jwtExpired : t.output.jwtValid} ·{" "}
+                {formatRelativeDuration(diff, locale)}
+              </span>
+            );
+          })()}
           {isJson && (
             <div className="flex items-center gap-1 pl-1 font-mono text-[10.5px]">
               <button
