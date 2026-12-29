@@ -60,6 +60,26 @@ export const tr: Dictionary = {
     pickerTitle: "Operasyon Ekle",
     pickerSearch: "Operasyon ara (örn. base64, gzip, jwt, tarih)…",
     noResults: "Eşleşen operasyon bulunamadı.",
+    share: "Tarifi paylaş",
+    sharedCopied: "Link kopyalandı",
+    openCyberChef: "CyberChef ↗",
+    diffTab: "Fark",
+    outputTab: "Çıktı",
+    diffEmpty: "Önceki adıma göre değişiklik yok.",
+    dragHint: "Sıralamak için sürükle",
+  },
+  byok: {
+    button: "API Key",
+    activeBadge: "BYOK",
+    title: "Kendi Gemini Anahtarını Kullan",
+    description:
+      "İsteğe bağlı: kendi Google Gemini API anahtarını girerek AI tarif planlamasını kendi kotanla çalıştırabilirsin. Anahtar yoksa yerel planlayıcı otomatik çalışır.",
+    placeholder: "AIza…",
+    save: "Tarayıcıya kaydet",
+    clear: "Anahtarı sil",
+    saved: "Tarayıcıda kayıtlı",
+    privacyNote:
+      "Yalnızca tarayıcının localStorage alanında tutulur. Sunucuda saklanmaz veya loglanmaz. Ham veriniz yine asla dışarı çıkmaz.",
   },
   output: {
     title: "Final Çıktı",

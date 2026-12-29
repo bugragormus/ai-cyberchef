@@ -7,11 +7,13 @@ import { ScenarioStrip } from "./ScenarioStrip";
 import { InputPanel } from "./InputPanel";
 import { RecipePanel } from "./RecipePanel";
 import { OutputPanel } from "./OutputPanel";
+import { ByokModal } from "./ByokModal";
 import { DEMO_SCENARIOS } from "@/lib/scenarios";
 import { detectFormats } from "@/lib/engine/detectFormats";
 import { runPipeline } from "@/lib/engine/runPipeline";
-import { getDefaultParams } from "@/lib/operations/registry";
+import { getDefaultParams, OPERATIONS } from "@/lib/operations/registry";
 import { buildLocalRecipe } from "@/lib/ai/localPlanner";
+import { decodeRecipeHash } from "@/lib/exportCyberChef";
 import { useLocale } from "@/lib/i18n/context";
 import type {
   DemoScenario,
@@ -21,6 +23,8 @@ import type {
   RecipePlanResponse,
   RecipeStep,
 } from "@/lib/types";
+
+const BYOK_STORAGE_KEY = "ai-cyberchef-byok-key";
 
 function makeStepId(): string {
   return `step_${Math.random().toString(36).slice(2, 9)}`;
@@ -51,6 +55,8 @@ export function Workbench() {
   const [pipelineResult, setPipelineResult] = useState<PipelineResult | null>(null);
   const [isPlanning, setIsPlanning] = useState(false);
   const [aiConfigured, setAiConfigured] = useState<boolean | null>(null);
+  const [byokKey, setByokKey] = useState<string>("");
+  const [byokOpen, setByokOpen] = useState(false);
   const [lastPlan, setLastPlan] = useState<{
     source: PlannerSource;
     summary: string;
@@ -58,6 +64,35 @@ export function Workbench() {
   } | null>(null);
   const [mobileTab, setMobileTab] = useState<"input" | "recipe" | "output">("recipe");
   const runIdRef = useRef(0);
+
+  // Hydrate optional BYOK key & shared #recipe=... URL hash (client-side only)
+  useEffect(() => {
+    try {
+      const savedKey = window.localStorage.getItem(BYOK_STORAGE_KEY);
+      if (savedKey) setByokKey(savedKey);
+    } catch {
+      // ignore storage errors
+    }
+
+    const hash = window.location.hash;
+    if (hash.startsWith("#recipe=")) {
+      const decoded = decodeRecipeHash(hash.slice("#recipe=".length));
+      if (decoded && decoded.length > 0) {
+        const valid = decoded.filter((s) => Boolean(OPERATIONS[s.opId]));
+        if (valid.length > 0) {
+          setSteps(
+            valid.map((s) => ({
+              id: makeStepId(),
+              opId: s.opId,
+              enabled: s.enabled,
+              params: { ...getDefaultParams(s.opId), ...s.params },
+            }))
+          );
+          setActiveScenarioId(null);
+        }
+      }
+    }
+  }, []);
 
   // Check whether server has GEMINI_API_KEY configured (read-only status check)
   useEffect(() => {
@@ -75,6 +110,19 @@ export function Workbench() {
     return () => {
       active = false;
     };
+  }, []);
+
+  const handleSaveByokKey = useCallback((nextKey: string) => {
+    setByokKey(nextKey);
+    try {
+      if (nextKey) {
+        window.localStorage.setItem(BYOK_STORAGE_KEY, nextKey);
+      } else {
+        window.localStorage.removeItem(BYOK_STORAGE_KEY);
+      }
+    } catch {
+      // ignore storage errors
+    }
   }, []);
 
   const signals = useMemo(() => detectFormats(input), [input]);
@@ -96,6 +144,9 @@ export function Workbench() {
       setPrompt(scenario.prompt[locale]);
       setSteps(hydrateScenarioSteps(scenario, locale));
       setLastPlan(null);
+      if (window.location.hash) {
+        window.history.replaceState(null, "", window.location.pathname);
+      }
     },
     [locale]
   );
@@ -108,10 +159,17 @@ export function Workbench() {
     setActiveScenarioId(null);
 
     try {
+      const headers: Record<string, string> = {
+        "Content-Type": "application/json",
+      };
+      if (byokKey) {
+        headers["x-gemini-key"] = byokKey;
+      }
+
       // STRICT PRIVACY: only prompt, locale, and anonymous format booleans are sent.
       const res = await fetch("/api/recipe", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers,
         body: JSON.stringify({
           prompt: trimmedPrompt,
           locale,
@@ -162,12 +220,15 @@ export function Workbench() {
     } finally {
       setIsPlanning(false);
     }
-  }, [prompt, locale, signals, t.prompt.fallbackNotice]);
+  }, [prompt, locale, signals, byokKey, t.prompt.fallbackNotice]);
 
   const handleReset = useCallback(() => {
     setSteps([]);
     setLastPlan(null);
     setActiveScenarioId(null);
+    if (window.location.hash) {
+      window.history.replaceState(null, "", window.location.pathname);
+    }
   }, []);
 
   const handleAddStep = useCallback((opId: OperationId) => {
@@ -199,6 +260,24 @@ export function Workbench() {
     });
   }, []);
 
+  const handleReorderSteps = useCallback((fromIndex: number, toIndex: number) => {
+    setSteps((prev) => {
+      if (
+        fromIndex === toIndex ||
+        fromIndex < 0 ||
+        toIndex < 0 ||
+        fromIndex >= prev.length ||
+        toIndex >= prev.length
+      ) {
+        return prev;
+      }
+      const next = [...prev];
+      const [moved] = next.splice(fromIndex, 1);
+      next.splice(toIndex, 0, moved);
+      return next;
+    });
+  }, []);
+
   const handleRemoveStep = useCallback((stepId: string) => {
     setSteps((prev) => prev.filter((s) => s.id !== stepId));
   }, []);
@@ -224,7 +303,11 @@ export function Workbench() {
 
   return (
     <div className="flex min-h-screen flex-col bg-[#f8f8f6]">
-      <Header aiConfigured={aiConfigured} />
+      <Header
+        aiConfigured={aiConfigured}
+        hasByokKey={Boolean(byokKey)}
+        onOpenByok={() => setByokOpen(true)}
+      />
 
       <PromptBar
         prompt={prompt}
@@ -233,7 +316,7 @@ export function Workbench() {
         onReset={handleReset}
         isPlanning={isPlanning}
         signals={signals}
-        aiConfigured={aiConfigured}
+        aiConfigured={aiConfigured || Boolean(byokKey)}
         lastPlan={lastPlan}
       />
 
@@ -280,11 +363,13 @@ export function Workbench() {
           }`}
         >
           <RecipePanel
+            rawInput={input}
             steps={steps}
             result={pipelineResult}
             onAddStep={handleAddStep}
             onToggleStep={handleToggleStep}
             onMoveStep={handleMoveStep}
+            onReorderSteps={handleReorderSteps}
             onRemoveStep={handleRemoveStep}
             onParamChange={handleParamChange}
           />
@@ -309,6 +394,13 @@ export function Workbench() {
           <span>{t.footer.openSource}</span>
         </div>
       </footer>
+
+      <ByokModal
+        open={byokOpen}
+        onClose={() => setByokOpen(false)}
+        apiKey={byokKey}
+        onSaveKey={handleSaveByokKey}
+      />
     </div>
   );
 }

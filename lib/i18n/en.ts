@@ -58,6 +58,24 @@ export interface Dictionary {
     pickerTitle: string;
     pickerSearch: string;
     noResults: string;
+    share: string;
+    sharedCopied: string;
+    openCyberChef: string;
+    diffTab: string;
+    outputTab: string;
+    diffEmpty: string;
+    dragHint: string;
+  };
+  byok: {
+    button: string;
+    activeBadge: string;
+    title: string;
+    description: string;
+    placeholder: string;
+    save: string;
+    clear: string;
+    saved: string;
+    privacyNote: string;
   };
   output: {
     title: string;
@@ -147,6 +165,26 @@ export const en: Dictionary = {
     pickerTitle: "Add Operation",
     pickerSearch: "Search operations (e.g. base64, gzip, jwt, date)…",
     noResults: "No matching operations found.",
+    share: "Share recipe",
+    sharedCopied: "Link copied",
+    openCyberChef: "CyberChef ↗",
+    diffTab: "Diff",
+    outputTab: "Output",
+    diffEmpty: "No changes from previous step.",
+    dragHint: "Drag to reorder",
+  },
+  byok: {
+    button: "API Key",
+    activeBadge: "BYOK",
+    title: "Bring Your Own Gemini Key",
+    description:
+      "Optional: paste your Google Gemini API key to enable AI recipe planning using your own quota. Without a key, the offline local planner works automatically.",
+    placeholder: "AIza…",
+    save: "Save locally",
+    clear: "Remove key",
+    saved: "Saved in browser",
+    privacyNote:
+      "Stored strictly in your browser localStorage. Never logged or saved on any server. Raw input data is still never sent.",
   },
   output: {
     title: "Output",

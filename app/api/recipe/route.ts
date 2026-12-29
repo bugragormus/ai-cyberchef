@@ -54,7 +54,11 @@ export async function POST(req: NextRequest) {
   }
 
   const { prompt, locale, signals } = parsed.data;
-  const apiKey = process.env.GEMINI_API_KEY?.trim();
+  // Optional BYOK header sent directly by user from browser localStorage (never logged or stored)
+  const byokKey = req.headers.get("x-gemini-key")?.trim() || "";
+  const serverKey = process.env.GEMINI_API_KEY?.trim() || "";
+  const apiKey = byokKey || serverKey;
+  const usingByok = Boolean(byokKey);
 
   // Tier 2 fallback: no API key configured
   if (!apiKey) {
@@ -62,13 +66,13 @@ export async function POST(req: NextRequest) {
     return NextResponse.json(local satisfies RecipePlanResponse);
   }
 
-  // Per-IP rate limit guard -> graceful fallback to local planner
+  // Per-IP rate limit guard for server-managed key only (BYOK users use their own quota)
   const ip =
     req.headers.get("cf-connecting-ip") ??
     req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ??
     "local";
 
-  if (isRateLimited(ip)) {
+  if (!usingByok && isRateLimited(ip)) {
     const local = buildLocalRecipe(prompt, signals, locale);
     local.warnings.unshift(
       locale === "tr"

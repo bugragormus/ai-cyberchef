@@ -1,12 +1,15 @@
 "use client";
 
+import { KeyRound } from "lucide-react";
 import { useLocale } from "@/lib/i18n/context";
 
 interface HeaderProps {
   aiConfigured: boolean | null;
+  hasByokKey: boolean;
+  onOpenByok: () => void;
 }
 
-export function Header({ aiConfigured }: HeaderProps) {
+export function Header({ aiConfigured, hasByokKey, onOpenByok }: HeaderProps) {
   const { locale, setLocale, t } = useLocale();
 
   return (
@@ -28,10 +31,25 @@ export function Header({ aiConfigured }: HeaderProps) {
           </span>
         </div>
 
-        {/* Right metadata + language switch */}
+        {/* Right metadata + BYOK + language switch */}
         <div className="flex shrink-0 items-center gap-4">
+          <button
+            type="button"
+            onClick={onOpenByok}
+            className={`inline-flex items-center gap-1.5 font-mono text-[11px] tracking-[0.04em] transition ${
+              hasByokKey
+                ? "font-medium text-[#1b7f52] hover:text-[#181818]"
+                : "text-[#646464] hover:text-[#181818]"
+            }`}
+          >
+            <KeyRound className="h-3 w-3" />
+            <span>{hasByokKey ? t.byok.activeBadge : t.byok.button}</span>
+          </button>
+
+          <span className="hidden h-3.5 w-px bg-[#e4e3de] md:inline" />
+
           <span className="hidden font-mono text-[11px] uppercase tracking-[0.06em] text-[#646464] md:inline">
-            {aiConfigured ? t.brand.aiReady : t.brand.localMode}
+            {hasByokKey || aiConfigured ? t.brand.aiReady : t.brand.localMode}
           </span>
 
           <span className="hidden h-3.5 w-px bg-[#e4e3de] md:inline" />

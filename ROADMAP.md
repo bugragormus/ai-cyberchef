@@ -13,12 +13,12 @@
 - [x] Copy, download, JSON/Raw view, and "Send Output to Input"
 - [x] Multi-agent docs (`AGENTS.md`, `ARCHITECTURE.md`, `CONTRIBUTING.md`, `SECURITY.md`)
 
-## v1.1 (Near-Term)
-- [ ] **BYOK Modal:** Optional user-supplied Gemini API key stored strictly in `localStorage`
-- [ ] **Export to GCHQ CyberChef:** One-click JSON recipe / shareable URL bridge to official CyberChef
-- [ ] **URL Hash Sharing:** Share a recipe (never sensitive payload by default) via client-side `#hash`
-- [ ] **Drag-and-Drop Reorder:** Smooth pointer drag handles on recipe cards
-- [ ] **Inline Diff View:** Compare step `N-1` vs step `N` side by side
+## v1.1 (Completed)
+- [x] **BYOK Modal:** Optional user-supplied Gemini API key stored strictly in `localStorage`
+- [x] **Export to GCHQ CyberChef:** One-click URL bridge to official CyberChef (never sends raw data)
+- [x] **URL Hash Sharing:** Share a recipe (never sensitive payload) via client-side `#recipe=` hash
+- [x] **Drag-and-Drop Reorder:** Smooth drag handles on recipe cards
+- [x] **Inline Diff View:** Compare step `N-1` vs step `N` inline with byte delta
 
 ## v2.0 (Ideas & Community Wishlist)
 - [ ] Additional operations (`ROT13 / Caesar`, `YAML ↔ JSON`, `XML Pretty`, `URL Query → JSON`, `CSV → JSON`)
