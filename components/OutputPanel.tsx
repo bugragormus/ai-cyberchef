@@ -1,13 +1,7 @@
 "use client";
 
 import { useMemo, useState, type ReactNode } from "react";
-import {
-  AlertTriangle,
-  ArrowLeft,
-  Check,
-  Copy,
-  Download,
-} from "lucide-react";
+import { ArrowLeft, Check, Copy, Download } from "lucide-react";
 import { useLocale } from "@/lib/i18n/context";
 
 interface OutputPanelProps {
@@ -19,7 +13,7 @@ interface OutputPanelProps {
 const encoder = new TextEncoder();
 
 /**
- * Pure React JSON syntax highlighter (safe, zero dangerouslySetInnerHTML).
+ * Editorial JSON syntax highlighter — calm studio palette, zero neon.
  */
 function renderHighlightedJson(text: string): ReactNode[] {
   const tokenRe =
@@ -32,19 +26,19 @@ function renderHighlightedJson(text: string): ReactNode[] {
   while ((match = tokenRe.exec(text)) !== null) {
     if (match.index > lastIndex) {
       parts.push(
-        <span key={key++} className="text-zinc-400">
+        <span key={key++} className="text-[#7c818d]">
           {text.slice(lastIndex, match.index)}
         </span>
       );
     }
     const token = match[0];
-    let cls = "text-amber-300"; // numbers
+    let cls = "text-[#e5b583]"; // numbers
     if (token.startsWith('"')) {
-      cls = match[2] ? "text-cyan-300" : "text-emerald-300";
+      cls = match[2] ? "text-[#d4d7de]" : "text-[#8fd1b0]";
     } else if (token === "true" || token === "false") {
-      cls = "text-violet-300";
+      cls = "text-[#f08b72]";
     } else if (token === "null") {
-      cls = "text-rose-300";
+      cls = "text-[#6d727e]";
     }
     parts.push(
       <span key={key++} className={cls}>
@@ -56,7 +50,7 @@ function renderHighlightedJson(text: string): ReactNode[] {
 
   if (lastIndex < text.length) {
     parts.push(
-      <span key={key++} className="text-zinc-400">
+      <span key={key++} className="text-[#7c818d]">
         {text.slice(lastIndex)}
       </span>
     );
@@ -106,36 +100,37 @@ export function OutputPanel({ value, hasError, onSendToInput }: OutputPanelProps
   };
 
   return (
-    <section className="flex h-full min-h-[380px] flex-col overflow-hidden rounded-2xl border border-zinc-800/90 bg-[#111115]">
-      {/* Header */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-800/80 px-4 py-3">
-        <div className="flex items-center gap-2">
-          <h2 className="text-xs font-semibold uppercase tracking-wider text-zinc-200">
+    <section className="flex h-full min-h-[420px] flex-col bg-[#090a0c]">
+      {/* Panel header */}
+      <div className="flex h-11 items-center justify-between gap-2 border-b border-[#212329] px-5">
+        <div className="flex items-center gap-2.5">
+          <h2 className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#c5c9d2]">
             {t.output.title}
           </h2>
-          <span className="rounded bg-zinc-900 px-1.5 py-0.5 font-mono text-[10px] text-zinc-400">
-            {byteLength} {t.output.bytes}
+          <span className="font-mono text-[11px] tabular-nums text-[#5f6470]">
+            {byteLength} B
           </span>
           {isJson && (
-            <div className="flex rounded-md border border-zinc-800 bg-zinc-900 p-0.5 text-[10px] font-medium">
+            <div className="flex items-center gap-1 pl-1 font-mono text-[10.5px]">
               <button
                 type="button"
                 onClick={() => setViewMode("pretty")}
-                className={`rounded px-1.5 py-0.5 transition ${
+                className={`transition ${
                   viewMode === "pretty"
-                    ? "bg-zinc-700 text-zinc-100"
-                    : "text-zinc-400 hover:text-zinc-200"
+                    ? "text-[#f4f5f7]"
+                    : "text-[#5f6470] hover:text-[#989ca6]"
                 }`}
               >
                 {t.output.prettyView}
               </button>
+              <span className="text-[#32353e]">/</span>
               <button
                 type="button"
                 onClick={() => setViewMode("raw")}
-                className={`rounded px-1.5 py-0.5 transition ${
+                className={`transition ${
                   viewMode === "raw"
-                    ? "bg-zinc-700 text-zinc-100"
-                    : "text-zinc-400 hover:text-zinc-200"
+                    ? "text-[#f4f5f7]"
+                    : "text-[#5f6470] hover:text-[#989ca6]"
                 }`}
               >
                 {t.output.rawView}
@@ -144,23 +139,22 @@ export function OutputPanel({ value, hasError, onSendToInput }: OutputPanelProps
           )}
         </div>
 
-        <div className="flex items-center gap-1.5">
+        <div className="flex items-center gap-3">
           <button
             type="button"
             onClick={onSendToInput}
             disabled={!value}
             title={t.output.sendToInput}
-            className="inline-flex items-center gap-1 rounded-lg border border-zinc-800 bg-zinc-900 px-2 py-1 text-[11px] font-medium text-zinc-300 transition hover:border-zinc-700 hover:text-zinc-100 disabled:opacity-40"
+            className="text-[#7c818d] transition hover:text-[#f4f5f7] disabled:opacity-30"
           >
-            <ArrowLeft className="h-3 w-3" />
-            <span className="hidden xl:inline">{t.output.sendToInput}</span>
+            <ArrowLeft className="h-3.5 w-3.5" />
           </button>
           <button
             type="button"
             onClick={handleDownload}
             disabled={!value}
             title={t.output.download}
-            className="inline-flex items-center justify-center rounded-lg border border-zinc-800 bg-zinc-900 p-1.5 text-zinc-300 transition hover:border-zinc-700 hover:text-zinc-100 disabled:opacity-40"
+            className="text-[#7c818d] transition hover:text-[#f4f5f7] disabled:opacity-30"
           >
             <Download className="h-3.5 w-3.5" />
           </button>
@@ -168,16 +162,16 @@ export function OutputPanel({ value, hasError, onSendToInput }: OutputPanelProps
             type="button"
             onClick={handleCopy}
             disabled={!value}
-            className="inline-flex items-center gap-1 rounded-lg border border-emerald-500/40 bg-emerald-500/10 px-2.5 py-1 text-[11px] font-semibold text-emerald-300 transition hover:bg-emerald-500/20 disabled:opacity-40"
+            className="inline-flex items-center gap-1.5 font-mono text-[11px] text-[#e4e6eb] transition hover:text-[#46c989] disabled:opacity-30"
           >
             {copied ? (
               <>
-                <Check className="h-3 w-3" />
-                <span>{t.output.copied}</span>
+                <Check className="h-3.5 w-3.5 text-[#46c989]" />
+                <span className="text-[#46c989]">{t.output.copied}</span>
               </>
             ) : (
               <>
-                <Copy className="h-3 w-3" />
+                <Copy className="h-3.5 w-3.5" />
                 <span>{t.output.copy}</span>
               </>
             )}
@@ -186,31 +180,30 @@ export function OutputPanel({ value, hasError, onSendToInput }: OutputPanelProps
       </div>
 
       {hasError && (
-        <div className="flex items-center gap-2 border-b border-rose-500/30 bg-rose-950/30 px-4 py-2 text-xs text-rose-200">
-          <AlertTriangle className="h-3.5 w-3.5 shrink-0 text-rose-400" />
-          <span>{t.output.errorBanner}</span>
+        <div className="border-b border-[#f05a3c]/25 bg-[#f05a3c]/[0.08] px-5 py-2 font-mono text-[11px] text-[#ff9580]">
+          {t.output.errorBanner}
         </div>
       )}
 
       {/* Body */}
-      <div className="flex-1 overflow-auto bg-[#0b0b0f] p-4">
+      <div className="flex-1 overflow-auto p-5">
         {value ? (
-          <pre className="font-mono text-[13px] leading-relaxed whitespace-pre-wrap break-words text-zinc-100">
+          <pre className="font-mono text-[12.5px] leading-[1.7] whitespace-pre-wrap break-words text-[#e4e6eb]">
             {isJson && viewMode === "pretty"
               ? renderHighlightedJson(value)
               : value}
           </pre>
         ) : (
-          <div className="flex h-full min-h-[240px] items-center justify-center text-xs text-zinc-600">
+          <div className="flex h-full min-h-[300px] items-center justify-center font-mono text-xs text-[#4e535e]">
             {t.output.empty}
           </div>
         )}
       </div>
 
       {/* Footer */}
-      <div className="flex items-center justify-between border-t border-zinc-800/80 bg-zinc-950/50 px-4 py-2.5 text-[11px] text-zinc-500">
+      <div className="flex h-9 items-center justify-between border-t border-[#212329] px-5 font-mono text-[10.5px] text-[#5f6470]">
         <span>{isJson ? "JSON" : "TEXT"}</span>
-        <span className="font-mono text-[10px]">
+        <span className="tabular-nums">
           {value.length} {t.output.chars}
         </span>
       </div>

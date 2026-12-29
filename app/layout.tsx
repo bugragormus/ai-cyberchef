@@ -1,24 +1,26 @@
 import type { Metadata } from "next";
-import { Inter, JetBrains_Mono } from "next/font/google";
+import { Geist, Geist_Mono } from "next/font/google";
 import { LocaleProvider } from "@/lib/i18n/context";
 import "./globals.css";
 
-const inter = Inter({
-  subsets: ["latin", "latin-ext"],
-  variable: "--font-inter",
+const geist = Geist({
+  subsets: ["latin"],
+  variable: "--font-geist",
+  weight: ["400", "500", "600", "700"],
   display: "swap",
 });
 
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin", "latin-ext"],
-  variable: "--font-jetbrains-mono",
+const geistMono = Geist_Mono({
+  subsets: ["latin"],
+  variable: "--font-geist-mono",
+  weight: ["400", "500", "600"],
   display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "AI CyberChef — Privacy-First Data Transformation Workbench",
+  title: "AI CyberChef — Local Data Transformation Workbench",
   description:
-    "Describe any data transformation in English or Turkish. AI builds the recipe chain; your browser executes every step 100% locally with zero raw payload exfiltration.",
+    "Describe any data transformation in English or Turkish. AI plans the recipe chain; your browser executes every step locally with zero raw payload exfiltration.",
 };
 
 export default function RootLayout({
@@ -27,8 +29,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable} dark`}>
-      <body className="font-sans antialiased bg-[#09090b] text-zinc-100">
+    <html lang="en" className={`${geist.variable} ${geistMono.variable} dark`}>
+      <body className="font-sans bg-[#090a0c] text-[#f4f5f7]">
         <LocaleProvider>{children}</LocaleProvider>
       </body>
     </html>

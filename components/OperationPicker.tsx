@@ -13,15 +13,6 @@ interface OperationPickerProps {
   onSelect: (opId: OperationId) => void;
 }
 
-const CATEGORY_DOT: Record<OperationCategory, string> = {
-  encoding: "bg-cyan-400",
-  compression: "bg-amber-400",
-  parsing: "bg-emerald-400",
-  time: "bg-sky-400",
-  crypto: "bg-violet-400",
-  privacy: "bg-rose-400",
-};
-
 const CATEGORIES: Array<OperationCategory | "all"> = [
   "all",
   "encoding",
@@ -59,53 +50,54 @@ export function OperationPicker({ open, onClose, onSelect }: OperationPickerProp
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
+          transition={{ duration: 0.14 }}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-[2px]"
           onClick={onClose}
         >
           <motion.div
-            initial={{ opacity: 0, scale: 0.96, y: 8 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.96, y: 8 }}
-            transition={{ duration: 0.16 }}
+            initial={{ opacity: 0, y: 6 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 6 }}
+            transition={{ duration: 0.14 }}
             onClick={(e) => e.stopPropagation()}
-            className="flex max-h-[82vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-zinc-700/80 bg-[#111115] shadow-2xl"
+            className="flex max-h-[82vh] w-full max-w-2xl flex-col overflow-hidden rounded-[8px] border border-[#2a2d35] bg-[#0e0f12] shadow-2xl"
           >
-            <div className="flex items-center justify-between border-b border-zinc-800 px-4 py-3">
-              <h3 className="text-sm font-semibold text-zinc-100">
+            <div className="flex h-12 items-center justify-between border-b border-[#212329] px-4">
+              <h3 className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#e4e6eb]">
                 {t.recipe.pickerTitle}
               </h3>
               <button
                 type="button"
                 onClick={onClose}
-                className="rounded-lg p-1 text-zinc-400 transition hover:bg-zinc-800 hover:text-zinc-100"
+                className="p-1 text-[#7c818d] transition hover:text-[#f4f5f7]"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
 
-            <div className="border-b border-zinc-800 p-3">
+            <div className="border-b border-[#212329] px-4 py-3">
               <div className="relative">
-                <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-500" />
+                <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#5f6470]" />
                 <input
                   autoFocus
                   type="text"
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   placeholder={t.recipe.pickerSearch}
-                  className="h-10 w-full rounded-xl border border-zinc-800 bg-zinc-950 pl-9 pr-3 text-sm text-zinc-100 placeholder:text-zinc-500 focus:border-cyan-500/70 focus:outline-none"
+                  className="h-9 w-full rounded-[6px] border border-[#2a2d35] bg-[#090a0c] pl-9 pr-3 text-[13px] text-[#f4f5f7] placeholder:text-[#585d68] focus:border-[#5a5e6b] focus:outline-none"
                 />
               </div>
 
-              <div className="mt-2.5 flex flex-wrap gap-1.5">
+              <div className="mt-2.5 flex flex-wrap gap-x-4 gap-y-1 font-mono text-[11px]">
                 {CATEGORIES.map((cat) => (
                   <button
                     key={cat}
                     type="button"
                     onClick={() => setActiveCategory(cat)}
-                    className={`rounded-full border px-2.5 py-1 text-[11px] font-medium transition ${
+                    className={`border-b pb-0.5 transition ${
                       activeCategory === cat
-                        ? "border-cyan-500/60 bg-cyan-500/15 text-cyan-200"
-                        : "border-zinc-800 bg-zinc-900 text-zinc-400 hover:text-zinc-200"
+                        ? "border-[#f05a3c] text-[#f4f5f7]"
+                        : "border-transparent text-[#6d727e] hover:text-[#c5c9d2]"
                     }`}
                   >
                     {cat === "all"
@@ -118,7 +110,7 @@ export function OperationPicker({ open, onClose, onSelect }: OperationPickerProp
               </div>
             </div>
 
-            <div className="grid grid-cols-1 gap-2 overflow-y-auto p-3 sm:grid-cols-2">
+            <div className="divide-y divide-[#1d1f25] overflow-y-auto">
               {filtered.map((op) => {
                 const meta = t.operations[op.id];
                 return (
@@ -130,31 +122,28 @@ export function OperationPicker({ open, onClose, onSelect }: OperationPickerProp
                       setQuery("");
                       onClose();
                     }}
-                    className="group flex flex-col items-start rounded-xl border border-zinc-800/90 bg-zinc-950/70 p-3 text-left transition hover:border-cyan-500/50 hover:bg-zinc-900"
+                    className="group flex w-full items-start justify-between gap-4 px-4 py-3 text-left transition hover:bg-[#15171b]"
                   >
-                    <div className="flex w-full items-center justify-between gap-2">
-                      <div className="flex items-center gap-2">
-                        <span
-                          className={`h-2 w-2 rounded-full ${CATEGORY_DOT[op.category]}`}
-                        />
-                        <span className="text-xs font-semibold text-zinc-100">
+                    <div className="min-w-0">
+                      <div className="flex items-center gap-2.5">
+                        <span className="text-[13px] font-medium text-[#f4f5f7]">
                           {meta.label}
                         </span>
+                        <span className="font-mono text-[10px] uppercase tracking-[0.06em] text-[#5f6470]">
+                          {t.categories[op.category]}
+                        </span>
                       </div>
-                      <Plus className="h-3.5 w-3.5 text-zinc-500 transition group-hover:text-cyan-400" />
+                      <p className="mt-0.5 text-[12px] text-[#7c818d]">
+                        {meta.description}
+                      </p>
                     </div>
-                    <p className="mt-1 text-[11px] leading-relaxed text-zinc-400">
-                      {meta.description}
-                    </p>
-                    <span className="mt-2 font-mono text-[10px] text-zinc-500">
-                      {t.categories[op.category]} · {op.id}
-                    </span>
+                    <Plus className="mt-1 h-4 w-4 shrink-0 text-[#4e535e] transition group-hover:text-[#f05a3c]" />
                   </button>
                 );
               })}
 
               {filtered.length === 0 && (
-                <div className="col-span-full py-8 text-center text-xs text-zinc-500">
+                <div className="py-10 text-center font-mono text-xs text-[#5f6470]">
                   {t.recipe.noResults}
                 </div>
               )}

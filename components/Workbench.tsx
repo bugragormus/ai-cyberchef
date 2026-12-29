@@ -223,87 +223,88 @@ export function Workbench() {
   }, [pipelineResult]);
 
   return (
-    <div className="flex min-h-screen flex-col">
+    <div className="flex min-h-screen flex-col bg-[#090a0c]">
       <Header aiConfigured={aiConfigured} />
 
-      <main className="mx-auto flex w-full max-w-[1600px] flex-1 flex-col gap-3 px-4 py-4 sm:gap-4 sm:px-6">
-        <PromptBar
-          prompt={prompt}
-          onPromptChange={setPrompt}
-          onSubmit={handleBuildRecipe}
-          onReset={handleReset}
-          isPlanning={isPlanning}
-          signals={signals}
-          aiConfigured={aiConfigured}
-          lastPlan={lastPlan}
-        />
+      <PromptBar
+        prompt={prompt}
+        onPromptChange={setPrompt}
+        onSubmit={handleBuildRecipe}
+        onReset={handleReset}
+        isPlanning={isPlanning}
+        signals={signals}
+        aiConfigured={aiConfigured}
+        lastPlan={lastPlan}
+      />
 
-        <ScenarioStrip
-          scenarios={DEMO_SCENARIOS}
-          activeScenarioId={activeScenarioId}
-          onSelect={handleSelectScenario}
-        />
+      <ScenarioStrip
+        scenarios={DEMO_SCENARIOS}
+        activeScenarioId={activeScenarioId}
+        onSelect={handleSelectScenario}
+      />
 
-        {/* Mobile tab switcher */}
-        <div className="grid grid-cols-3 gap-1 rounded-xl border border-zinc-800 bg-zinc-900/90 p-1 lg:hidden">
-          {(["input", "recipe", "output"] as const).map((tab) => (
-            <button
-              key={tab}
-              type="button"
-              onClick={() => setMobileTab(tab)}
-              className={`rounded-lg py-1.5 text-xs font-semibold transition ${
-                mobileTab === tab
-                  ? "bg-zinc-100 text-zinc-950"
-                  : "text-zinc-400 hover:text-zinc-200"
-              }`}
-            >
-              {t.tabs[tab]}
-            </button>
-          ))}
+      {/* Mobile tab switcher */}
+      <div className="grid grid-cols-3 border-b border-[#212329] bg-[#0c0d10] lg:hidden">
+        {(["input", "recipe", "output"] as const).map((tab) => (
+          <button
+            key={tab}
+            type="button"
+            onClick={() => setMobileTab(tab)}
+            className={`relative py-2.5 font-mono text-[11px] uppercase tracking-[0.06em] transition ${
+              mobileTab === tab
+                ? "text-[#f4f5f7]"
+                : "text-[#6d727e] hover:text-[#c5c9d2]"
+            }`}
+          >
+            {t.tabs[tab]}
+            {mobileTab === tab && (
+              <span className="absolute bottom-0 left-0 right-0 h-[1.5px] bg-[#f05a3c]" />
+            )}
+          </button>
+        ))}
+      </div>
+
+      {/* Full-bleed hairline 3-column workbench */}
+      <main className="mx-auto grid w-full max-w-[1680px] flex-1 grid-cols-1 lg:grid-cols-12">
+        <div
+          className={`lg:col-span-4 lg:block lg:border-r lg:border-[#212329] ${
+            mobileTab === "input" ? "block" : "hidden"
+          }`}
+        >
+          <InputPanel value={input} onChange={setInput} signals={signals} />
         </div>
 
-        {/* 3-Column Desktop Workbench */}
-        <div className="grid flex-1 grid-cols-1 gap-3 lg:min-h-[540px] lg:grid-cols-12 lg:gap-4">
-          <div
-            className={`lg:col-span-4 lg:block ${
-              mobileTab === "input" ? "block" : "hidden"
-            }`}
-          >
-            <InputPanel value={input} onChange={setInput} signals={signals} />
-          </div>
+        <div
+          className={`lg:col-span-4 lg:block lg:border-r lg:border-[#212329] ${
+            mobileTab === "recipe" ? "block" : "hidden"
+          }`}
+        >
+          <RecipePanel
+            steps={steps}
+            result={pipelineResult}
+            onAddStep={handleAddStep}
+            onToggleStep={handleToggleStep}
+            onMoveStep={handleMoveStep}
+            onRemoveStep={handleRemoveStep}
+            onParamChange={handleParamChange}
+          />
+        </div>
 
-          <div
-            className={`lg:col-span-4 lg:block ${
-              mobileTab === "recipe" ? "block" : "hidden"
-            }`}
-          >
-            <RecipePanel
-              steps={steps}
-              result={pipelineResult}
-              onAddStep={handleAddStep}
-              onToggleStep={handleToggleStep}
-              onMoveStep={handleMoveStep}
-              onRemoveStep={handleRemoveStep}
-              onParamChange={handleParamChange}
-            />
-          </div>
-
-          <div
-            className={`lg:col-span-4 lg:block ${
-              mobileTab === "output" ? "block" : "hidden"
-            }`}
-          >
-            <OutputPanel
-              value={pipelineResult?.finalOutput ?? ""}
-              hasError={Boolean(pipelineResult?.hasError)}
-              onSendToInput={handleSendToInput}
-            />
-          </div>
+        <div
+          className={`lg:col-span-4 lg:block ${
+            mobileTab === "output" ? "block" : "hidden"
+          }`}
+        >
+          <OutputPanel
+            value={pipelineResult?.finalOutput ?? ""}
+            hasError={Boolean(pipelineResult?.hasError)}
+            onSendToInput={handleSendToInput}
+          />
         </div>
       </main>
 
-      <footer className="border-t border-zinc-900 px-4 py-3 text-center text-[11px] text-zinc-500 sm:px-6">
-        <div className="mx-auto flex max-w-[1600px] flex-col items-center justify-between gap-1 sm:flex-row">
+      <footer className="border-t border-[#212329] bg-[#090a0c] px-5 py-3 sm:px-6">
+        <div className="mx-auto flex max-w-[1680px] flex-col items-center justify-between gap-1 font-mono text-[10.5px] text-[#5f6470] sm:flex-row">
           <span>{t.footer.credit}</span>
           <span>{t.footer.openSource}</span>
         </div>

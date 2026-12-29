@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { Loader2, Lock, RotateCcw, Sparkles } from "lucide-react";
+import { ArrowRight, Loader2, RotateCcw } from "lucide-react";
 import { useLocale } from "@/lib/i18n/context";
 import type { FormatSignals, PlannerSource } from "@/lib/types";
 
@@ -55,106 +55,94 @@ export function PromptBar({
   };
 
   return (
-    <section className="rounded-2xl border border-zinc-800/90 bg-[#111115]/90 p-3 shadow-[0_12px_40px_rgba(0,0,0,0.45)] sm:p-4">
-      <form onSubmit={handleSubmit} className="flex flex-col gap-2.5 sm:flex-row">
-        <div className="relative flex-1">
-          <Sparkles className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-cyan-400" />
-          <input
-            type="text"
-            value={prompt}
-            onChange={(e) => {
-              onPromptChange(e.target.value);
-              if (localError) setLocalError(null);
-            }}
-            placeholder={t.prompt.placeholder}
-            className="h-11 w-full rounded-xl border border-zinc-800 bg-zinc-950/90 pl-10 pr-4 text-sm text-zinc-100 placeholder:text-zinc-500 transition-colors focus:border-cyan-500/70 focus:outline-none focus:ring-2 focus:ring-cyan-500/20"
-          />
-        </div>
+    <section className="border-b border-[#212329] bg-[#0c0d10]">
+      <div className="mx-auto max-w-[1680px] px-5 py-4 sm:px-6">
+        <form onSubmit={handleSubmit} className="flex flex-col gap-2.5 sm:flex-row">
+          <div className="relative flex-1">
+            <span className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 font-mono text-xs text-[#f05a3c]">
+              &gt;_
+            </span>
+            <input
+              type="text"
+              value={prompt}
+              onChange={(e) => {
+                onPromptChange(e.target.value);
+                if (localError) setLocalError(null);
+              }}
+              placeholder={t.prompt.placeholder}
+              className="h-11 w-full rounded-[6px] border border-[#2a2d35] bg-[#090a0c] pl-10 pr-4 text-[13.5px] text-[#f4f5f7] placeholder:text-[#585d68] transition-colors focus:border-[#5a5e6b] focus:outline-none"
+            />
+          </div>
 
-        <div className="flex shrink-0 items-center gap-2">
-          <button
-            type="submit"
-            disabled={isPlanning}
-            className="flex h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-cyan-500 to-emerald-500 px-4 text-sm font-semibold text-zinc-950 shadow-[0_0_24px_rgba(6,182,212,0.22)] transition hover:brightness-110 disabled:opacity-60 sm:flex-none"
-          >
-            {isPlanning ? (
-              <>
-                <Loader2 className="h-4 w-4 animate-spin" />
-                <span>{t.prompt.building}</span>
-              </>
-            ) : (
-              <>
-                <Sparkles className="h-4 w-4" />
-                <span>{t.prompt.buildButton}</span>
-              </>
-            )}
-          </button>
+          <div className="flex shrink-0 items-center gap-2">
+            <button
+              type="submit"
+              disabled={isPlanning}
+              className="flex h-11 flex-1 items-center justify-center gap-2 rounded-[6px] bg-[#f4f5f7] px-4 text-[13px] font-semibold tracking-[-0.01em] text-[#090a0c] transition hover:bg-white disabled:opacity-50 sm:flex-none"
+            >
+              {isPlanning ? (
+                <>
+                  <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                  <span>{t.prompt.building}</span>
+                </>
+              ) : (
+                <>
+                  <span>{t.prompt.buildButton}</span>
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </>
+              )}
+            </button>
 
-          <button
-            type="button"
-            onClick={onReset}
-            title={t.prompt.clearRecipe}
-            className="flex h-11 items-center justify-center gap-1.5 rounded-xl border border-zinc-800 bg-zinc-900 px-3 text-xs font-medium text-zinc-300 transition hover:border-zinc-700 hover:bg-zinc-800 hover:text-zinc-100"
-          >
-            <RotateCcw className="h-3.5 w-3.5" />
-            <span className="hidden md:inline">{t.prompt.clearRecipe}</span>
-          </button>
-        </div>
-      </form>
+            <button
+              type="button"
+              onClick={onReset}
+              title={t.prompt.clearRecipe}
+              className="flex h-11 items-center justify-center gap-1.5 rounded-[6px] border border-[#2a2d35] bg-transparent px-3 text-[12px] font-medium text-[#989ca6] transition hover:border-[#414552] hover:text-[#f4f5f7]"
+            >
+              <RotateCcw className="h-3.5 w-3.5" />
+              <span className="hidden md:inline">{t.prompt.clearRecipe}</span>
+            </button>
+          </div>
+        </form>
 
-      {/* Transparency strip: shows what leaves the browser */}
-      <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 text-[11px]">
-        <div className="flex flex-wrap items-center gap-1.5 text-zinc-400">
-          <span className="inline-flex items-center gap-1 text-emerald-400">
-            <Lock className="h-3 w-3" />
-            {t.prompt.noPayloadSent}
-          </span>
-          <span className="text-zinc-700">•</span>
-          <span>{t.prompt.signalsLabel}:</span>
-          {signalChips.length > 0 ? (
-            signalChips.map((chip) => (
-              <span
-                key={chip}
-                className="rounded-md border border-zinc-700/80 bg-zinc-900 px-1.5 py-0.5 font-mono text-[10px] text-cyan-300"
-              >
-                {chip}
+        {/* Quiet monospace telemetry strip */}
+        <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 font-mono text-[11px]">
+          <div className="flex flex-wrap items-center gap-2 text-[#6d727e]">
+            <span className="text-[#46c989]">{t.prompt.noPayloadSent}</span>
+            <span className="text-[#2a2d35]">·</span>
+            <span>
+              {t.prompt.signalsLabel}:{" "}
+              <span className="text-[#c5c9d2]">
+                {signalChips.length > 0
+                  ? signalChips.join(", ")
+                  : `${signals.length} ${t.input.chars}`}
               </span>
-            ))
-          ) : (
-            <span className="rounded-md border border-zinc-800 bg-zinc-900/60 px-1.5 py-0.5 font-mono text-[10px] text-zinc-500">
-              {signals.length} {t.input.chars}
             </span>
-          )}
-        </div>
+          </div>
 
-        <span className="text-zinc-500">
-          {aiConfigured ? t.prompt.modeHintAi : t.prompt.modeHintLocal}
-        </span>
-      </div>
-
-      {localError && (
-        <p className="mt-2 text-xs text-amber-400">{localError}</p>
-      )}
-
-      {lastPlan && (
-        <div className="mt-2.5 flex flex-wrap items-center gap-2 rounded-lg border border-zinc-800 bg-zinc-950/70 px-3 py-1.5 text-xs">
-          <span
-            className={`rounded px-1.5 py-0.5 font-mono text-[10px] font-semibold uppercase ${
-              lastPlan.source === "ai"
-                ? "bg-cyan-500/15 text-cyan-300"
-                : "bg-emerald-500/15 text-emerald-300"
-            }`}
-          >
-            {lastPlan.source === "ai" ? "AI" : "LOCAL"}
+          <span className="text-[#5f6470]">
+            {aiConfigured ? t.prompt.modeHintAi : t.prompt.modeHintLocal}
           </span>
-          <span className="text-zinc-200">{lastPlan.summary}</span>
-          {lastPlan.warnings.map((w, idx) => (
-            <span key={idx} className="text-amber-400/90">
-              · {w}
-            </span>
-          ))}
         </div>
-      )}
+
+        {localError && (
+          <p className="mt-2 font-mono text-[11px] text-[#f05a3c]">{localError}</p>
+        )}
+
+        {lastPlan && (
+          <div className="mt-2.5 flex flex-wrap items-center gap-2 border-l-2 border-[#f05a3c] pl-3 font-mono text-[11px]">
+            <span className="uppercase tracking-[0.06em] text-[#f4f5f7]">
+              {lastPlan.source === "ai" ? "AI" : "LOCAL"}
+            </span>
+            <span className="text-[#989ca6]">{lastPlan.summary}</span>
+            {lastPlan.warnings.map((w, idx) => (
+              <span key={idx} className="text-[#d99b52]">
+                — {w}
+              </span>
+            ))}
+          </div>
+        )}
+      </div>
     </section>
   );
 }
